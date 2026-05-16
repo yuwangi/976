@@ -1,0 +1,108 @@
+{extend name="layout" /}
+
+{block name="content"}
+<div class="space-y-16 py-8">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-blue-700 via-indigo-600 to-purple-700 text-white shadow-2xl animate-hero-entry">
+        <!-- Mesh Gradient Effect -->
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute -top-20 -left-20 w-80 h-80 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+            <div class="absolute top-0 -right-20 w-80 h-80 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-20 left-20 w-80 h-80 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div class="relative z-10 p-8 md:p-20 text-center max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
+                打造极致的<span class="text-blue-200">数字体验</span>
+            </h1>
+            <p class="text-lg md:text-2xl opacity-90 mb-10 font-light leading-relaxed">
+                基于 ThinkPHP 8.x + WindCSS 的现代化响应式技术架构，<br class="hidden md:block">
+                助力业务跨端无缝融合。
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                <button class="w-full md:w-auto bg-white text-blue-700 px-10 py-4 rounded-2xl font-bold hover:bg-gray-100 transform hover:-translate-y-1 transition duration-300 shadow-xl">
+                    立即开始
+                </button>
+                <button class="w-full md:w-auto bg-transparent border-2 border-white/30 backdrop-blur-sm px-10 py-4 rounded-2xl font-bold hover:bg-white/10 transition duration-300">
+                    了解更多
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Grid -->
+    <section>
+        <div class="flex items-end justify-between mb-10">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">最新动态</h2>
+                <div class="w-12 h-1.5 bg-blue-600 rounded-full"></div>
+            </div>
+            <a href="#" class="text-blue-600 font-semibold hover:text-blue-800 transition">查看全部 &rarr;</a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {volist name="articles" id="vo"}
+            <article class="group relative bg-white rounded-[2rem] p-8 border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-blue-500/10 transform hover:-translate-y-2 transition duration-500 overflow-hidden">
+                <div class="relative z-10 flex flex-col h-full">
+                    <div class="flex items-center space-x-2 text-xs font-bold text-blue-600 uppercase tracking-wider mb-4">
+                        <span class="w-2 h-2 bg-blue-600 rounded-full"></span>
+                        <span>系统公告</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900 group-hover:text-blue-600 transition leading-snug">
+                        {$vo.title}
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-8 flex-grow leading-relaxed line-clamp-3">
+                        {$vo.content}
+                    </p>
+                    <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-50">
+                        <span class="text-sm font-medium text-gray-400 uppercase tracking-widest">
+                            {$vo.created_at|date='m-d'}
+                        </span>
+                        <a href="/read/{$vo.id}" class="inline-flex items-center text-blue-600 font-bold hover:text-indigo-600 transition">
+                            阅读详情
+                            <svg class="w-5 h-5 ml-1 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+            {/volist}
+        </div>
+
+        <!-- 分页导航 -->
+        <div class="mt-12 flex justify-center">
+            {$articles|raw}
+        </div>
+    </section>
+
+    <!-- Device Detector (Mobile Optimized) -->
+    <section class="bg-gray-900 rounded-[2.5rem] p-10 text-white text-center relative overflow-hidden shadow-2xl">
+        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-blue-900/50 to-transparent"></div>
+        <div class="relative z-10">
+            <p class="text-blue-400 font-bold tracking-widest uppercase mb-4 text-sm">Responsive Verification</p>
+            <h2 class="text-3xl font-bold mb-8">自适应布局实时检测</h2>
+            <div class="inline-flex items-center px-6 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
+                <span class="text-green-400 font-bold block md:hidden lg:hidden">📱 当前模式: 移动端视图</span>
+                <span class="text-blue-400 font-bold hidden md:block lg:block">🖥️ 当前模式: 桌面自适应视图</span>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+@keyframes hero-entry {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+.animate-hero-entry { animation: hero-entry 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+.animate-blob { animation: blob 7s infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+</style>
+{/block}

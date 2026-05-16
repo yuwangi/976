@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <!-- 兼容性设置 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+    <title>{$title|default='ThinkPHP Website'}</title>
+    <!-- WindCSS Runtime -->
+    <script src="https://unpkg.com/windicss-runtime-dom"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        [v-cloak] { display: none; }
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+        body { 
+            font-family: 'Inter', 'PingFang SC', sans-serif; 
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-heading { font-family: 'Outfit', sans-serif; }
+        .glass-header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        a { text-decoration: none !important; }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #2563eb;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        
+        /* Mobile Menu */
+        #mobile-menu {
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mobile-menu.active { transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen selection:bg-blue-100 selection:text-blue-600">
+    <!-- Header -->
+    <header class="glass-header sticky top-0 z-50">
+        <div class="container mx-auto px-4 h-18 flex items-center justify-between">
+            <a href="/" class="text-2xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-80 transition">
+                LOGO
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="/" class="nav-link text-gray-600 font-medium hover:text-blue-600">首页</a>
+                <a href="#" class="nav-link text-gray-600 font-medium hover:text-blue-600">产品</a>
+                <a href="#" class="nav-link text-gray-600 font-medium hover:text-blue-600">关于我们</a>
+                <a href="#" class="nav-link text-gray-600 font-medium hover:text-blue-600">新闻</a>
+                <button class="bg-blue-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-blue-700 transform hover:scale-105 transition shadow-md">
+                    立即反馈
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="fixed inset-x-0 bg-white shadow-xl z-40 md:hidden border-b border-gray-100">
+            <div class="px-4 py-6 space-y-4">
+                <a href="/" class="block text-lg font-semibold text-gray-800 border-b border-gray-50 pb-2">首页</a>
+                <a href="#" class="block text-lg font-semibold text-gray-800 border-b border-gray-50 pb-2">产品</a>
+                <a href="#" class="block text-lg font-semibold text-gray-800 border-b border-gray-50 pb-2">关于我们</a>
+                <a href="#" class="block text-lg font-semibold text-gray-800 border-b border-gray-50 pb-2">新闻</a>
+                <button class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold">立即反馈</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <div class="container mx-auto px-4 py-8">
+            {block name="content"}{/block}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-16 pb-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-8">
+                <a href="/" class="text-2xl font-extrabold text-blue-600 mb-4 inline-block">LOGO</a>
+                <p class="text-gray-500 max-w-md mx-auto">
+                    助力企业数字化转型，提供一站式响应式多端自适应官网解决方案。
+                </p>
+            </div>
+            <div class="flex justify-center space-x-6 mb-8 text-sm font-medium text-gray-600">
+                <a href="#" class="hover:text-blue-600 transition">法律条款</a>
+                <a href="#" class="hover:text-blue-600 transition">隐私政策</a>
+                <a href="#" class="hover:text-blue-600 transition">加入我们</a>
+            </div>
+            <p class="text-gray-400 text-sm">&copy; {$year} 公司名称. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            const isActive = mobileMenu.classList.toggle('active');
+            if (isActive) {
+                menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            } else {
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            }
+        });
+    </script>
+</body>
+</html>
